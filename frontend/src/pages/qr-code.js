@@ -3,19 +3,23 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { useColorMode } from '@docusaurus/theme-common';
 import Layout from '@theme/Layout';
+import { useHistory } from '@docusaurus/router';
 
 import Heading from '@theme/Heading';
 import styles from './index.module.css';
 import Image from '../components/elements/Image/Image';
-import Share from '../components/elements/Share';
+
+import QrGenerator from '../components/QrGenerator';
 
 function HeroImage() {
-  const { colorMode } = useColorMode(); // light or dark
+  const { colorMode } = useColorMode();
+
   const imageUrl = useBaseUrl(
     colorMode === 'dark'
-      ? '/img/logo-green-512.png' // shown in dark mode
-      : '/img/logo-brown-512.png', // shown in light mode
+      ? '/img/logo-green-512.png'
+      : '/img/logo-brown-512.png',
   );
+
   return (
     <div className="text--center">
       <Image className="has-shadow" src={imageUrl} alt="MBM Logo" width={350} />
@@ -25,36 +29,34 @@ function HeroImage() {
 
 function HomepageHeader() {
   const { siteConfig } = useDocusaurusContext();
+
   return (
     <header className={clsx('hero hero--primary', styles.heroBanner)}>
       <div className="container">
         <HeroImage />
-        <Heading as="h1" className="hero__title">
-          {siteConfig.title}
-        </Heading>
-        <p className="hero__subtitle">Use this page to view QR Codes</p>
+        <Heading as="h1">{siteConfig.title}</Heading>
+        <p>QR Code + UTM Builder</p>
       </div>
     </header>
   );
 }
 
-export default function Home() {
+export default function QRPage() {
+  const history = useHistory();
+
   return (
-    <Layout title="QR Code Page" description="Nothing to see here.">
+    <Layout title="QR Builder">
       <HomepageHeader />
+
       <main>
-        <section className={styles.features}>
-          <div className="container">
-            <div className="row">
-              <Share
-                shareUrl={
-                  'https://mossybottommushrooms.com/guides/preserved-products/mushroom-jerky?utm_source=nature-meet-poster&utm_medium=print&utm_content=main-qr'
-                }
-                shareText="Here is a great blog"
-              />
-            </div>
+        <div className="container" style={{ padding: '2rem 0' }}>
+          <QrGenerator />
+
+          {/* Back Button */}
+          <div style={{ textAlign: 'center', marginTop: 40 }}>
+            <button onClick={() => history.push('/')}>Back to Home</button>
           </div>
-        </section>
+        </div>
       </main>
     </Layout>
   );

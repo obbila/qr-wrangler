@@ -6,13 +6,13 @@ const PRESETS = {
     source: 'saturday-market',
     medium: 'in-person',
     campaign: 'spring-2026',
-    content: 'stall-qr',
+    content: 'stall',
   },
   'Farm Shop': {
     source: 'farm-shop',
     medium: 'retail',
     campaign: 'evergreen',
-    content: 'shelf-label',
+    content: 'product',
   },
   Poster: {
     source: 'poster',
@@ -23,18 +23,15 @@ const PRESETS = {
 };
 
 export default function QrGenerator() {
-  const qrRef = useRef(null);
+  const singleQrRef = useRef(null);
 
   const [baseUrl, setBaseUrl] = useState('https://mossybottommushrooms.com/');
 
-  const [utm, setUtm] = useState({
-    source: 'poster',
-    medium: 'print',
-    campaign: 'default',
-    content: 'qr',
-  });
-
+  const [utm, setUtm] = useState(PRESETS['Poster']);
   const [preset, setPreset] = useState('Poster');
+
+  const [batchInput, setBatchInput] = useState('');
+  const [batchItems, setBatchItems] = useState([]);
 
   const handlePresetChange = (value) => {
     setPreset(value);
@@ -47,12 +44,12 @@ export default function QrGenerator() {
     setUtm((prev) => ({ ...prev, [field]: value }));
   };
 
-  const buildUrl = () => {
+  const buildUrl = (contentOverride = null) => {
     const params = new URLSearchParams({
       utm_source: utm.source,
       utm_medium: utm.medium,
       utm_campaign: utm.campaign,
-      utm_content: utm.content,
+      utm_content: contentOverride || utm.content,
     });
 
     return `${baseUrl}?${params.toString()}`;
@@ -60,20 +57,19 @@ export default function QrGenerator() {
 
   const finalUrl = buildUrl();
 
-  // ✅ PNG download
-  const downloadPNG = () => {
-    const canvas = qrRef.current.querySelector('canvas');
-    const url = canvas.toDataURL('image/png');
+  // ✅ Batch generator
+  const generateBatch = () => {
+    const items = batchInput
+      .split('\n')
+      .map((s) => s.trim())
+      .filter(Boolean);
 
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'qr-code.png';
-    link.click();
+    setBatchItems(items);
   };
 
-  // ✅ SVG download
-  const downloadSVG = () => {
-    const svg = qrRef.current.querySelector('svg');
+  // ✅ SVG download helper
+  const downloadSVG = (ref, filename) => {
+    const svg = ref.querySelector('svg');
     const serializer = new XMLSerializer();
     const source = serializer.serializeToString(svg);
 
@@ -82,13 +78,13 @@ export default function QrGenerator() {
 
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'qr-code.svg';
+    link.download = `${filename}.svg`;
     link.click();
   };
 
   return (
-    <div style={{ maxWidth: 600, margin: '0 auto' }}>
-      {/* Preset Dropdown */}
+    <div style={{ maxWidth: 700, margin: '0 auto' }}>
+      {/* Preset */}
       <label>Preset</label>
       <select
         value={preset}
@@ -103,13 +99,12 @@ export default function QrGenerator() {
       {/* Base URL */}
       <label>Base URL</label>
       <input
-        type="text"
         value={baseUrl}
         onChange={(e) => setBaseUrl(e.target.value)}
         style={{ width: '100%', marginBottom: 10 }}
       />
 
-      {/* UTM Fields (editable always) */}
+      {/* UTM Fields */}
       <label>utm_source</label>
       <input
         value={utm.source}
@@ -128,28 +123,74 @@ export default function QrGenerator() {
         onChange={(e) => handleChange('campaign', e.target.value)}
       />
 
-      <label>utm_content</label>
+      <label>utm_content (default)</label>
       <input
         value={utm.content}
         onChange={(e) => handleChange('content', e.target.value)}
       />
 
-      {/* Final URL */}
-      <div style={{ marginTop: 20 }}>
-        <strong>Final URL:</strong>
+      {/* Single QR */}
+      <div style={{ marginTop: 25 }}>
+        <strong>Single QR</strong>
         <p style={{ wordBreak: 'break-all' }}>{finalUrl}</p>
+
+        <div ref={singleQrRef}>
+          <QRCode value={finalUrl} size={220} renderAs="svg" />
+        </div>
+
+        <button
+          style={{ marginTop: 10 }}
+          onClick={() => downloadSVG(singleQrRef.current, 'qr-single')}
+        >
+          Download SVG
+        </button>
       </div>
 
-      {/* QR Code */}
-      <div ref={qrRef} style={{ marginTop: 20 }}>
-        <QRCode value={finalUrl} size={256} renderAs="svg" />
+      {/* Batch Section */}
+      <div style={{ marginTop: 40 }}>
+        <strong>Batch Generator</strong>
+        <p>One per line → becomes utm_content</p>
+
+        <textarea
+          rows={6}
+          value={batchInput}
+          onChange={(e) => setBatchInput(e.target.value)}
+          style={{ width: '100%', marginBottom: 10 }}
+          placeholder={`lion-mane
+shiitake
+oyster`}
+        />
+
+        <button onClick={generateBatch}>Generate Batch QR Codes</button>
       </div>
 
-      {/* Download Buttons */}
-      <div style={{ marginTop: 20, display: 'flex', gap: 10 }}>
-        <button onClick={downloadPNG}>Download PNG</button>
-        <button onClick={downloadSVG}>Download SVG</button>
-      </div>
+      {/* Batch Output */}
+      {batchItems.length > 0 && (
+        <div style={{ marginTop: 30 }}>
+          {batchItems.map((item, i) => {
+            const ref = React.createRef();
+            const url = buildUrl(item);
+
+            return (
+              <div key={i} style={{ marginBottom: 30 }}>
+                <strong>{item}</strong>
+                <p style={{ wordBreak: 'break-all' }}>{url}</p>
+
+                <div ref={ref}>
+                  <QRCode value={url} size={180} renderAs="svg" />
+                </div>
+
+                <button
+                  style={{ marginTop: 8 }}
+                  onClick={() => downloadSVG(ref.current, `qr-${item}`)}
+                >
+                  Download SVG
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

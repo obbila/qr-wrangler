@@ -14,13 +14,13 @@ const FeatureList = [
   },
 
   {
-    title: 'Recipes',
+    title: 'Styled Qr',
     img: '',
     description: <>Easy, quick ways to cook mushrooms.</>,
     size: '4',
     link: {
-      url: '/blog',
-      label: 'Browse Recipes',
+      url: '/qr-styled',
+      label: 'Open',
     },
   },
 ];

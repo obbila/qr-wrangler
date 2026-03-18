@@ -1,0 +1,148 @@
+.modal,
+.modal::before {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+}
+
+.modal {
+  display: none;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  position: fixed;
+  z-index: 40;
+
+  &.modal-video {
+    .modal-inner {
+      padding: 0;
+      max-width: 1024px;
+    }
+  }
+
+  &::before,
+  .modal-inner {
+    display: none;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    background-color: rgba(128, 128, 128, 0.88);
+  }
+
+  &.is-active {
+    display: flex;
+
+    &::before,
+    .modal-inner {
+      display: block;
+    }
+
+    .modal-inner {
+      animation: slideUpInModal 0.15s ease-in-out both;
+    }
+
+    &::before {
+      animation: slideUpInModalBg 0.15s ease-in-out both;
+    }
+  }
+}
+
+.modal-inner {
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  position: relative;
+  width: calc(100% - 8px);
+  min-width: null;
+  max-width: 520px;
+  margin-left: 16px;
+  margin-right: 16px;
+  background: white;
+}
+
+.modal-content {
+  padding: 48px 16px;
+  color: black;
+}
+
+.modal-close {
+  background: transparent;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  cursor: pointer;
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 16px;
+  height: 16px;
+
+  &::before,
+  &::after {
+    content: '';
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-top: -1px;
+    margin-left: -8px;
+    width: 16px;
+    height: 2px;
+    background: #ccc;
+    border-radius: null;
+  }
+
+  &::before {
+    transform: rotate(225deg);
+  }
+
+  &::after {
+    transform: rotate(-45deg);
+  }
+
+  /* &:hover {
+    &::before,
+    &::after {
+      background: #ccc;
+    }
+  } */
+}
+
+@media only screen and (min-width: 600px) {
+  .modal-inner {
+    margin: 0 auto;
+    max-height: calc(100vh - 32px);
+  }
+
+  .modal-content {
+    padding-top: 64px;
+    padding-bottom: 64px;
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+@keyframes slideUpInModal {
+  0% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUpInModalBg {
+  0% {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

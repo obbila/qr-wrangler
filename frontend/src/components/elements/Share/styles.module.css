@@ -1,0 +1,19 @@
+.contact {
+  display: flex;
+  align-items: center;
+  padding: 2rem 0;
+  width: 100%;
+}
+.submit-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 100%;
+}
+
+@media only screen and (max-width: 600px) {
+  .responsive-button {
+    width: 100%;
+  }
+}

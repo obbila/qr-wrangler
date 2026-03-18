@@ -1,0 +1,64 @@
+.form-input {
+  width: 100%;
+  padding: 12px 20px;
+  margin: 8px 0;
+  box-sizing: border-box;
+  border-radius: 5px;
+  border-style: none;
+}
+
+.form-group {
+  display: flex;
+
+  .form-input {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin-right: 12px;
+  }
+
+  .button {
+    padding-left: 24px;
+    padding-right: 24px;
+    flex-shrink: 0;
+  }
+
+  .button-sm {
+    padding-left: null;
+    padding-right: null;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .form-group-desktop {
+    .form-input {
+      margin-bottom: 12px;
+    }
+
+    .button {
+      width: 100%;
+    }
+  }
+}
+
+@media screen and (min-width: 600px) {
+  .form-group-desktop {
+    display: flex;
+
+    .form-input {
+      flex-grow: 1;
+      flex-shrink: 1;
+      margin-right: 12px;
+    }
+
+    .button {
+      padding-left: 24px;
+      padding-right: 24px;
+      flex-shrink: 0;
+    }
+
+    .button-sm {
+      padding-left: null;
+      padding-right: null;
+    }
+  }
+}

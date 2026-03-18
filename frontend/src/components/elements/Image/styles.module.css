@@ -1,0 +1,10 @@
+.has-shadow {
+  box-shadow: color-bg(shadow);
+}
+
+img.has-shadow {
+  border-radius: 5px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}

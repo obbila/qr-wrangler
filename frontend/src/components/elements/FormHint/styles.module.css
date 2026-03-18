@@ -1,0 +1,35 @@
+.form-hint {
+  margin-top: 8px;
+}
+
+.text-color-high {
+  color: var(--ifm-color-secondary-lightest);
+}
+
+.text-color-mid {
+  color: var(--ifm-color-secondary-lighter);
+}
+
+.text-color-low {
+  color: var(--ifm-color-secondary-light);
+}
+
+.text-color-primary {
+  color: var(--ifm-color-primary);
+}
+
+.text-color-secondary {
+  color: var(--ifm-color-secondary);
+}
+
+.text-color-error {
+  color: var(--ifm-color-danger);
+}
+
+.text-color-warning {
+  color: var(--ifm-color-warning);
+}
+
+.text-color-success {
+  color: var(--ifm-color-success);
+}

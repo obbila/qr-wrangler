@@ -1,0 +1,65 @@
+.VideoContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+}
+
+/* .VideoContent .vidWrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+}
+
+.VideoContent iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+} */
+
+@media only screen and (max-width: 599px) {
+  /* 
+   * If the full-width video won't fit, make it full-width.
+   * https://jameshfisher.com/2017/08/30/how-do-i-make-a-full-width-iframe/ 
+   */
+
+  .VideoContent .vidWrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+  }
+
+  /* .VideoContent .vidPortrait {
+    position: relative;
+    width: 100%;
+  } */
+
+  .VideoContent iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media only screen and (min-width: 600px) {
+  /* Give more width for the video */
+  .VideoContent iframe {
+    width: 560px;
+    height: 315px;
+  }
+
+  .VideoContent .vidPortrait iframe {
+    width: 315px;
+    height: 560px;
+  }
+}
+.videoCaption {
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+}

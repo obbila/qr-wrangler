@@ -23,6 +23,16 @@ const FeatureList = [
       label: 'Open',
     },
   },
+  {
+    title: 'Qr Multi',
+    img: '',
+    description: <>Easy, quick ways to cook mushrooms.</>,
+    size: '4',
+    link: {
+      url: '/qr-multi',
+      label: 'Open',
+    },
+  },
 ];
 
 export default function HomeTiles() {

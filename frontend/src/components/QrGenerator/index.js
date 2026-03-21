@@ -2,20 +2,38 @@ import React, { useState, useRef } from 'react';
 import QRCode from 'qrcode.react';
 
 const PRESETS = {
-  'Saturday Market': {
-    source: 'saturday-market',
-    medium: 'in-person',
-    campaign: 'spring-2026',
-    content: 'stall',
+  'Business Card Fulshear': {
+    source: 'qr',
+    medium: 'print',
+    campaign: 'fulshear-15',
+    content: 'business-card',
   },
-  'Farm Shop': {
-    source: 'farm-shop',
-    medium: 'retail',
-    campaign: 'evergreen',
-    content: 'product',
+  'Business Card BISH': {
+    source: 'qr',
+    medium: 'print',
+    campaign: 'bish-15',
+    content: 'business-card',
+  },
+  'Fulshear Poster': {
+    source: 'qr',
+    medium: 'print',
+    campaign: 'fulshear-15',
+    content: 'poster-15',
+  },
+  'BISH Poster': {
+    source: 'qr',
+    medium: 'print',
+    campaign: 'bish-15',
+    content: 'poster-15',
+  },
+  'Momentum Poster': {
+    source: 'qr',
+    medium: 'print',
+    campaign: 'climb-15',
+    content: 'poster-15',
   },
   Poster: {
-    source: 'poster',
+    source: 'qr',
     medium: 'print',
     campaign: 'default',
     content: 'qr',
